@@ -1,3 +1,5 @@
+8- Romarheim, A. T.; Tominaga, K.; Riise, G.; Andersen, T., Natural stochasticity vs. management effort: use of year-to-year variance for disentangling significance of two mutually confounding factors affecting water quality of a Norwegian cold dimictic lake. Hydrol. Earth Syst. Sci. Discuss. 2014, 11 (11), 12489-12518.
+
 7- Couture, R. M.; Tominaga, K.; Starrfelt, J.; Moe, S. J.; Kaste, O.; Wright, R. F., Modelling phosphorus loading and algal blooms in a Nordic agricultural catchment-lake system under changing land-use and climate. Environ. Sci.: Processes Impacts 2014, 16 (7), 1588-1599.
 
 6- Gebre, S.; Boissy, T.; Alfredsen, K., Sensitivity to climate change of the thermal structure and ice cover regime of three hydropower reservoirs. Journal of Hydrology 2014, 510, 208-227.
