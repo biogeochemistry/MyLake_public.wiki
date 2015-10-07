@@ -6,9 +6,11 @@ The following document shows the necessary steps required to add a chemical spec
 ## Adjusting Example Initialization Files
 
 The first step requires the addition of the desired species to the initialization files. These three files can be found within the program which utilizes the species (from this point assumed as iron/Fe). In the context of the MyLake_public repository, this contains the following three files within the Vansjo_application folder: 
-1.	VAN_init_v12.xlsx
-2.	VAN_input_PGS84_00_v12.xlsx
-3.	VAN_para_v12.xlsx
+
+1. VAN_init_v12.xlsx
+2. VAN_input_PGS84_00_v12.xlsx
+3. VAN_para_v12.xlsx
+
 ![Example File Location](http://i.imgur.com/t7PyRNH.png)
 Within these files, add an entry for the new species in a logical location such that its format matches that of similar entries:
 ![Example Excel File Prior to Iron Addition](http://i.imgur.com/P2GWITT.png)
@@ -28,4 +30,54 @@ Once again, to add the species to the inflow file, insert a column using Excel. 
 
 ### VAN_para_v12
 This file contains a long list of physical parameters, inflow scaling parameters, and biological parameters. For the purposes of adding a new species, the only adjustment to be made is the addition of inflow scaling parameters. These care values which are multiplied by the inflow added by the previous files. In most cases, these can be left as 1. These values are unitless, and the row labels follow the structure “I_sc” followed by the chemical species. For iron, this is **I_scFe**.
-To add the species to the parameter file, insert a row in Excel in the same relative position to the other chemicals used thus far. For iron, it is once again located between Chl and DOC. Add the name of the chemical to the Parameter column, followed by the scaling factor in the Value column. If the scaling value was 1, set Min and Max to “NaN” to inform the program that it will not perform a simulation between two values. If the value is less than one, these values can be set as desired. The unit column is “(-)” for unitless
+To add the species to the parameter file, insert a row in Excel in the same relative position to the other chemicals used thus far. For iron, it is once again located between Chl and DOC. Add the name of the chemical to the Parameter column, followed by the scaling factor in the Value column. If the scaling value was 1, set Min and Max to “NaN” to inform the program that it will not perform a simulation between two values. If the value is less than one, these values can be set as desired. The unit column is “(-)” for unitless.
+
+---
+
+## Adding Species to the Helper Functions
+With the initialization files set-up, we must now alter the following files such that the main function can function properly. While they may be edited in any order, the following order was selected to avoid any conflicts.
+
+<table style="width:100%">
+  <tr>
+    <td><b>Function</b></td>
+    <td><b>Changes (Approximate Line Location</b></td> 
+  </tr>
+  <tr>
+    <td><b>modelinputs_v12.m</b></td>
+    <td>
+      <ul>
+        <li>Function header (8)</li>
+        <li>Output argument comments (18-42)</il>
+        <li>Adjust physical parameter input (50-57)</li>
+        <li>Output argument initial excel file read (65-83)</li>
+        <li>If inflow was added, increase matrix range line by 1 (92)</li>
+        <li>Change log message (105)</li>
+        <li>Increase index for interpolation (128)</li>
+      </ul>
+    </td> 
+  </tr>
+<tr>
+    <td><b>convection_v12_1a.m</b></td>
+    <td>
+      <ul>
+        <li>Function header (10)</li>
+        <li>Argument comments (13-22)</li>
+        <li>Adding mixing lines (55-74)</li>
+        <li>Final output (108-116)<\li>
+      </ul>
+    </td> 
+  </tr>
+</table>
+
+###modelinputs_v12.m
+1. Within the function header, add any chemical species added to the initial depth profile file (VAN_init_v12.xlsx) to the set of input arguments. The arguments should follow the same order as the column headers, and thus the new species should be added in the same location. For iron, the dissolved iron was added between In_Chlz and In_DOCz.
+2. In the input/output comment section of the file, add in a new entry for the chemical species which were added. For the most part, it will follow the same format as all similar entries.
+3. At around lines 50-57, there is a group of values set based on the parameter file (VAN_para_v12.xlsx). Since the species scaling parameter was added, these values are no longer accurate. Thus, the highlighted values must be changed to reflect the added species: ![Indices in parameter file read](http://i.imgur.com/CWZPxKr.png) The first group of values (currently 26) must be increased by the number of species inflow scaling factors added. As a check, these values will equal the row value of the final scaling factor. In addition, the biological parameters must also be increased by the same amount. These are also equivalent to the Excel values.
+4. By adding species to the initial depth profile initialization file, the output array indices must also be changed. At approximately lines 65-83, the individual depth profiles of each chemical species is separated into their own individual array. Depending on which column the species was added, the following changes must be made: The species must be added in the correct location (positioned similarly to the Excel sheet), all future indices must be shifted down one, and no two elements should be sharing the same index. ![Example of index shifting](http://i.imgur.com/W6HHtO2.png)
+ 
+5. If a chemical inflow was added to the time dependant inflow sheet, this change must be carried over to the inflow initialization code. At approximately line 91-93, the input initialization file (VAN_input_PGS84_00_v12.xlsx) is separated into 3 arrays: date, meteorological data, and inflow. The inflow indices must be adjusted such that in encompasses all of the inflows. In the case of adding iron inflow, the index was increased by 1. ![Increasing the inflow index](http://i.imgur.com/USU7lHK.png)
+ 
+6. There is a log message displaying the number of columns read around line 106. This must be changed to reflect the new number of columns. ![Adjusting log message](http://i.imgur.com/5Cm9T9B.png)
+ 
+
+7. The number of columns to be interpolated must also be increased to reflect the new number of inflows. ![Increase column interpolation index](http://i.imgur.com/K335vGH.png)
