@@ -11,11 +11,11 @@ The first step requires the addition of the desired species to the initializatio
 2. VAN_input_PGS84_00_v12.xlsx
 3. VAN_para_v12.xlsx
 
-![Example File Location](http://i.imgur.com/t7PyRNH.png)
+![Example File Location](http://i.imgur.com/t7PyRNH.png)<br>
 Within these files, add an entry for the new species in a logical location such that its format matches that of similar entries:
-![Example Excel File Prior to Iron Addition](http://i.imgur.com/P2GWITT.png)
+<br>![Example Excel File Prior to Iron Addition](http://i.imgur.com/P2GWITT.png)<br>
 will become
-![Cells After the Addition of Iron Column](http://i.imgur.com/G36Gcmk.png)
+<br>![Cells After the Addition of Iron Column](http://i.imgur.com/G36Gcmk.png)<br>
 These files all contain different information about the chemical you wish to add. Thus, we will go over each file to state exactly what you must add.
 
 ---
@@ -72,12 +72,12 @@ With the initialization files set-up, we must now alter the following files such
 ###modelinputs_v12.m
 1. Within the function header, add any chemical species added to the initial depth profile file (VAN_init_v12.xlsx) to the set of input arguments. The arguments should follow the same order as the column headers, and thus the new species should be added in the same location. For iron, the dissolved iron was added between In_Chlz and In_DOCz.
 2. In the input/output comment section of the file, add in a new entry for the chemical species which were added. For the most part, it will follow the same format as all similar entries.
-3. At around lines 50-57, there is a group of values set based on the parameter file (VAN_para_v12.xlsx). Since the species scaling parameter was added, these values are no longer accurate. Thus, the highlighted values must be changed to reflect the added species: ![Indices in parameter file read](http://i.imgur.com/CWZPxKr.png) The first group of values (currently 26) must be increased by the number of species inflow scaling factors added. As a check, these values will equal the row value of the final scaling factor. In addition, the biological parameters must also be increased by the same amount. These are also equivalent to the Excel values.
-4. By adding species to the initial depth profile initialization file, the output array indices must also be changed. At approximately lines 65-83, the individual depth profiles of each chemical species is separated into their own individual array. Depending on which column the species was added, the following changes must be made: The species must be added in the correct location (positioned similarly to the Excel sheet), all future indices must be shifted down one, and no two elements should be sharing the same index. ![Example of index shifting](http://i.imgur.com/W6HHtO2.png)
+3. At around lines 50-57, there is a group of values set based on the parameter file (VAN_para_v12.xlsx). Since the species scaling parameter was added, these values are no longer accurate. Thus, the highlighted values must be changed to reflect the added species: <br>![Indices in parameter file read](http://i.imgur.com/CWZPxKr.png) <br> The first group of values (currently 26) must be increased by the number of species inflow scaling factors added. As a check, these values will equal the row value of the final scaling factor. In addition, the biological parameters must also be increased by the same amount. These are also equivalent to the Excel values.
+4. By adding species to the initial depth profile initialization file, the output array indices must also be changed. At approximately lines 65-83, the individual depth profiles of each chemical species is separated into their own individual array. Depending on which column the species was added, the following changes must be made: The species must be added in the correct location (positioned similarly to the Excel sheet), all future indices must be shifted down one, and no two elements should be sharing the same index. <br>![Example of index shifting](http://i.imgur.com/W6HHtO2.png)
  
-5. If a chemical inflow was added to the time dependant inflow sheet, this change must be carried over to the inflow initialization code. At approximately line 91-93, the input initialization file (VAN_input_PGS84_00_v12.xlsx) is separated into 3 arrays: date, meteorological data, and inflow. The inflow indices must be adjusted such that in encompasses all of the inflows. In the case of adding iron inflow, the index was increased by 1. ![Increasing the inflow index](http://i.imgur.com/USU7lHK.png)
+5. If a chemical inflow was added to the time dependent inflow sheet, this change must be carried over to the inflow initialization code. At approximately line 91-93, the input initialization file (VAN_input_PGS84_00_v12.xlsx) is separated into 3 arrays: date, meteorological data, and inflow. The inflow indices must be adjusted such that in encompasses all of the inflows. In the case of adding iron inflow, the index was increased by 1. <br>![Increasing the inflow index](http://i.imgur.com/USU7lHK.png)
  
-6. There is a log message displaying the number of columns read around line 106. This must be changed to reflect the new number of columns. ![Adjusting log message](http://i.imgur.com/5Cm9T9B.png)
+6. There is a log message displaying the number of columns read around line 106. This must be changed to reflect the new number of columns. <br>![Adjusting log message](http://i.imgur.com/5Cm9T9B.png)
  
 
-7. The number of columns to be interpolated must also be increased to reflect the new number of inflows. ![Increase column interpolation index](http://i.imgur.com/K335vGH.png)
+7. The number of columns to be interpolated must also be increased to reflect the new number of inflows. <br>![Increase column interpolation index](http://i.imgur.com/K335vGH.png)
